@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite group $G$ whose order $|G|$ is odd",
+      "id": "finite-group-of-odd-order",
+      "lean_fragment": "  ∃ (G : Type) (groupG : Group G) (finiteG : Finite G),\n    letI : Group G := groupG\n    letI : Finite G := finiteG\n    letI : Fintype G := Fintype.ofFinite G\n    Odd (Nat.card G) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose centre is trivial, and for which",
+      "id": "trivial-centre",
+      "lean_fragment": "      Subgroup.center G = ⊥ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite group $G$ and $x\\in G$, write $x^G=\\{gxg^{-1}:g\\in G\\}$ for the conjugacy class of $x$. Let $\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|:x\\in G\\}$. The group has full index when $\\operatorname{lc}(G)=|G|$, and has trivial centre when $Z(G)=\\{1\\}$.",
+      "id": "conjugacy-class-size-lcm",
+      "lean_fragment": "Finset.univ.lcm fun x : G => (conjugatesOf x).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite group $G$ whose order $|G|$ is odd, whose centre is trivial, and for which $\\operatorname{lc}(G)\\ne |G|$?",
+      "id": "failure-of-full-index",
+      "lean_fragment": "      (Finset.univ.lcm fun x : G => (conjugatesOf x).ncard) ≠ Nat.card G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5bd09938cc625b2ab88706fe90dead4f4adc1b0b",
+  "reading": {
+    "en": {
+      "contribution": "The formal target seeks one finite group of odd order with trivial centre whose class size least common multiple differs from the group order. The later paper provides examples among split metacyclic groups.",
+      "credit": "Alan R. Camina and Rachel D. Camina posed the question in their 2012 paper. In 2026 they reproduced it and gave an affirmative answer with Mark L. Lewis, Iris Gilabert and Jack Saunders.",
+      "motivation": "Full index requires the least common multiple of all conjugacy class sizes to equal the group order. This question asks whether that equality can fail when the order is odd and the centre is trivial.",
+      "statement": "Does there exist a finite group $G$ whose order $|G|$ is odd, whose centre is trivial, and for which $\\operatorname{lc}(G)\\ne |G|$?",
+      "title": "Camina and Camina’s question on centre-free groups of odd order without full index"
+    },
+    "zh": {
+      "contribution": "形式化命题要求给出一个奇阶且中心平凡的有限群，使其共轭类大小的最小公倍数与群阶不同。后续论文给出了分裂亚循环群中的实例。",
+      "credit": "Alan R. Camina 与 Rachel D. Camina 在二〇一二年的论文中提出此问。二〇二六年，两位原提问者与 Mark L. Lewis、Iris Gilabert 和 Jack Saunders 共同重述此问并给出肯定答案。",
+      "motivation": "有限群具有满指标，是指其所有共轭类大小的最小公倍数等于群阶。本题询问在群阶为奇数且中心仅含单位元时，这一等式是否可能不成立。",
+      "statement": "是否存在一个有限群 $G$，其群阶 $|G|$ 为奇数、中心平凡，且 $\\operatorname{lc}(G)\\ne |G|$？",
+      "title": "中心平凡且非满指标的奇阶群是否存在？（Camina 与 Camina 的问题二点五）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080558-AD93-CaminaOddOrderCenterlessGroupWithoutFullIndex",
+  "review_scope": {
+    "boundary_cases": "The identity-only group has full index. Even order witnesses fail the parity condition, and nontrivial abelian witnesses fail the centre condition.",
+    "correspondence": {
+      "conclusion": "There exists such a group for which the least common multiple of conjugacy class sizes differs from its cardinality.",
+      "correspondence": "The Lean existential binds the carrier and its group and finiteness data. It conjoins odd cardinality, equality of the centre with the bottom subgroup, and inequality between the class size least common multiple and group cardinality.",
+      "definitions": "Section One defines full index using the least common multiple of all conjugacy class sizes in a finite group. Trivial centre means that the identity is the only central element.",
+      "hypotheses": "The witness is a finite group with odd cardinality and trivial centre. There is no hypothesis about supersolubility or about its presentation.",
+      "reviewer": "site-review-e_xn8apTg06GnYbm_-Ht4xE5fzbqQczpGbKdGluRqxE",
+      "scope": "The existence question reproduced as Question a is distinct from the questions on supersolubility and the range of the ratio, and from the almost simple conjecture.",
+      "source_statement": "Both original proposers and their coauthors explicitly reproduce the 2012 Question Two dot Five as Question a on page two of Groups of full index revisited."
+    },
+    "dependencies": "The target imports Mathlib. The affirmative literature evidence is the centre criterion and the specific examples in Section Three of the frozen paper version.",
+    "domains": "The witness ranges over finite groups. Each element enters the finite least common multiple through its conjugacy class size, and the numerical comparison is over the natural numbers.",
+    "nonvacuity": "Example Three dot One supplies a split metacyclic witness with trivial centre. Its odd order is six thousand three hundred and twenty-one and its class size least common multiple is nine hundred and three.",
+    "preparer": "site-publication-5bd09938cc625b2ab88706fe90dead4f4adc1b0b",
+    "reviewer": "site-review-e_xn8apTg06GnYbm_-Ht4xE5fzbqQczpGbKdGluRqxE",
+    "source_sha256": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93",
+    "target_digest": "dd12ad849219a8fac01381c00966d210b3b593777cd87f6ff59a0ce07c06bd69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alan R. Camina",
+      "Rachel D. Camina"
+    ],
+    "locator": "Question Two dot Five of A note on some properties of the least common multiple of conjugacy class sizes (2012), reproduced as Question (a) in Section One on page two of Groups of full index revisited (2026).",
+    "path": "README.md",
+    "prior_credit": "Alan R. Camina and Rachel D. Camina posed the question in their 2012 paper. Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders answered it affirmatively in 2026 by exhibiting finite groups of odd order with trivial centre that fail to have full index.",
+    "revision": "5bd09938cc625b2ab88706fe90dead4f4adc1b0b",
+    "sha256": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93"
+  },
+  "source_digest": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93",
+  "sources": {
+    "README.md": {
+      "sha256": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type) (groupG : Group G) (finiteG : Finite G),\n    letI : Group G := groupG\n    letI : Finite G := finiteG\n    letI : Fintype G := Fintype.ofFinite G\n    Odd (Nat.card G) ∧\n      Subgroup.center G = ⊥ ∧\n      (Finset.univ.lcm fun x : G => (conjugatesOf x).ncard) ≠ Nat.card G\n",
+    "state": "preparing",
+    "target_digest": "dd12ad849219a8fac01381c00966d210b3b593777cd87f6ff59a0ce07c06bd69"
+  },
+  "target_id": "proposition"
+}

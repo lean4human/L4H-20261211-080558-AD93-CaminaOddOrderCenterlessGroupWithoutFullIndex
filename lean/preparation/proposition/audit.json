@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group axioms exclude an empty carrier. The one-element group has odd order and remains in the domain, where it fails the non-full-index condition.",
+      "clause": "finite-group-of-odd-order",
+      "conclusion": "The same witness must have odd order, have trivial centre and fail to have full index.",
+      "definitions": "Nat.card counts the members of the finite carrier, and Odd is the ordinary oddness predicate on that natural number.",
+      "dependencies": "The binder uses Mathlib group structure, finiteness and natural-number parity. No particular group construction or upstream refutation enters the binder.",
+      "hypotheses": "Section One of the later paper introduces its notation for finite groups. Odd cardinality is an explicit conjunct, and a local Fintype instance follows from finiteness.",
+      "nonvacuity": "Example Three dot One has order six thousand three hundred and twenty-one, so the finite odd order condition is realized by the published witness.",
+      "quantifiers": "The question seeks at least one group. The carrier, group structure and finiteness proof are bound existentially and refer to the same group.",
+      "scope_and_credit": "The existential question is from the 2012 work by Alan and Rachel Camina. The split metacyclic witness is part of the later answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nontrivial abelian group has its whole group as centre and fails this condition. The one-element group passes it.",
+      "clause": "trivial-centre",
+      "conclusion": "The equality of the centre and the bottom subgroup expresses exactly that the centre is trivial.",
+      "definitions": "The centre is the subgroup of elements commuting with every element. The bottom subgroup consists of the identity alone.",
+      "dependencies": "Subgroup.center and the bottom subgroup are Mathlib constructions applied under the group structure installed for the chosen carrier.",
+      "hypotheses": "Trivial centre is an explicit condition on the witness. Both the order condition and the class size condition still apply to that witness.",
+      "nonvacuity": "The centre criterion in Section Three applies to the split metacyclic groups in Examples Three dot One and Three dot Two.",
+      "quantifiers": "The centre condition is imposed on the same existentially bound group as the odd order and class size conditions.",
+      "scope_and_credit": "Trivial centre is a condition posed by both Camina authors. The 2026 paper supplies centre-free groups for the affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated class sizes leave the least common multiple unchanged. The identity class has size one and is the only class of the trivial group.",
+      "clause": "conjugacy-class-size-lcm",
+      "conclusion": "The resulting natural number is the least common multiple in the source definition of full index.",
+      "definitions": "The set conjugatesOf an element is its conjugacy class and ncard counts the elements of that class. Finset.lcm combines the resulting natural numbers.",
+      "dependencies": "The target uses Mathlib conjugacy classes, set cardinality and finite least common multiples. It does not require a centralizer reformulation.",
+      "hypotheses": "The finite group data supply an enumeration of the entire carrier. Conjugacy is taken under the whole group.",
+      "nonvacuity": "The six distinct class sizes listed for Example Three dot One have least common multiple nine hundred and three.",
+      "quantifiers": "Finset.univ ranges over all elements of the chosen finite group and therefore covers every conjugacy class.",
+      "scope_and_credit": "The definition is stated in Section One of the 2026 paper, which credits the earlier work of Alan and Rachel Camina.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the trivial group the order and least common multiple both equal one. Even order groups fail the oddness condition regardless of their class sizes.",
+      "clause": "failure-of-full-index",
+      "conclusion": "The target asks for inequality of the two natural numbers. Proving the existential gives the affirmative answer to Question Two dot Five.",
+      "definitions": "Full index means equality between the class size least common multiple and the group order. Failure of full index means that they differ.",
+      "dependencies": "The target uses Mathlib natural-number equality. The literature witness relies on the centre criterion and class sizes in Section Three.",
+      "hypotheses": "The inequality is about a finite group of odd order whose centre contains only the identity.",
+      "nonvacuity": "Example Three dot One has trivial centre, odd order six thousand three hundred and twenty-one and class size least common multiple nine hundred and three.",
+      "quantifiers": "The original question is existential. The inequality is conjoined with oddness and trivial centre for a single witness.",
+      "scope_and_credit": "Alan and Rachel Camina posed the 2012 question, and the five authors of Groups of full index revisited answer it affirmatively in 2026.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab3ac02df26d427da888f55e12582be040d534c6804b354a049cb0473091d1c6",
+  "repository": "lean4human/L4H-20261211-080558-AD93-CaminaOddOrderCenterlessGroupWithoutFullIndex",
+  "reviewer_operation": "site-review-e_xn8apTg06GnYbm_-Ht4xE5fzbqQczpGbKdGluRqxE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both original proposers coauthor the fixed 2026 paper, which explicitly reproduces their 2012 Question Two dot Five as Question a and gives its complete interrogative sentence. Definition item one on page one fixes the meaning of full index for finite groups. The frozen target accounts for the existence quantifier, finiteness, odd order, trivial centre and the inequality between the class size least common multiple and the group order. Page six gives affirmative examples for the same question. The original proceedings page is absent from the supplied archive, so the wording is traced through the original proposers’ explicit reproduction.",
+  "source_digest": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93",
+  "target_id": "proposition"
+}

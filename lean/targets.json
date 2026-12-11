@@ -24,6 +24,30 @@
           "value": "这一结果表明，即使一个有限群的群阶为奇数且中心平凡，也可能不具有满指标。论文给出了额外特殊群的扩张和分裂亚循环群两类实例。"
         }
       },
+      "review": {
+        "boundary_cases": "The identity-only group has full index. Even order witnesses fail the parity condition, and nontrivial abelian witnesses fail the centre condition.",
+        "correspondence": {
+          "conclusion": "There exists such a group for which the least common multiple of conjugacy class sizes differs from its cardinality.",
+          "correspondence": "The Lean existential binds the carrier and its group and finiteness data. It conjoins odd cardinality, equality of the centre with the bottom subgroup, and inequality between the class size least common multiple and group cardinality.",
+          "definitions": "Section One defines full index using the least common multiple of all conjugacy class sizes in a finite group. Trivial centre means that the identity is the only central element.",
+          "hypotheses": "The witness is a finite group with odd cardinality and trivial centre. There is no hypothesis about supersolubility or about its presentation.",
+          "reviewer": "site-review-e_xn8apTg06GnYbm_-Ht4xE5fzbqQczpGbKdGluRqxE",
+          "scope": "The existence question reproduced as Question a is distinct from the questions on supersolubility and the range of the ratio, and from the almost simple conjecture.",
+          "source_statement": "Both original proposers and their coauthors explicitly reproduce the 2012 Question Two dot Five as Question a on page two of Groups of full index revisited."
+        },
+        "dependencies": "The target imports Mathlib. The affirmative literature evidence is the centre criterion and the specific examples in Section Three of the frozen paper version.",
+        "domains": "The witness ranges over finite groups. Each element enters the finite least common multiple through its conjugacy class size, and the numerical comparison is over the natural numbers.",
+        "evidence": {
+          "audit_sha256": "ffadd73cd97deb36f59086c99dd02e79f20c31f124122f10a283576da252b93b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab3ac02df26d427da888f55e12582be040d534c6804b354a049cb0473091d1c6"
+        },
+        "nonvacuity": "Example Three dot One supplies a split metacyclic witness with trivial centre. Its odd order is six thousand three hundred and twenty-one and its class size least common multiple is nine hundred and three.",
+        "preparer": "site-publication-5bd09938cc625b2ab88706fe90dead4f4adc1b0b",
+        "reviewer": "site-review-e_xn8apTg06GnYbm_-Ht4xE5fzbqQczpGbKdGluRqxE",
+        "source_sha256": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93",
+        "target_digest": "dd12ad849219a8fac01381c00966d210b3b593777cd87f6ff59a0ce07c06bd69"
+      },
       "source": {
         "authors": [
           "Alan R. Camina",
@@ -35,7 +59,7 @@
         "revision": "5bd09938cc625b2ab88706fe90dead4f4adc1b0b",
         "sha256": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd12ad849219a8fac01381c00966d210b3b593777cd87f6ff59a0ce07c06bd69"
     }
   }
