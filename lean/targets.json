@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080558-AD93-CaminaOddOrderCenterlessGroupWithoutFullIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite group $G$ whose order $|G|$ is odd, whose centre is trivial, and for which $\\operatorname{lc}(G)\\ne |G|$?",
+          "title": "Camina and Camina’s question on centre-free groups of odd order without full index",
+          "value": "The result shows that odd order and trivial centre do not force full index. The paper gives witnesses among extensions of extraspecial groups and among split metacyclic groups."
+        },
+        "zh": {
+          "statement": "是否存在一个有限群 $G$，其群阶 $|G|$ 为奇数、中心平凡，且 $\\operatorname{lc}(G)\\ne |G|$？",
+          "title": "中心平凡且非满指标的奇阶群是否存在？（Camina 与 Camina 的问题二点五）",
+          "value": "这一结果表明，即使一个有限群的群阶为奇数且中心平凡，也可能不具有满指标。论文给出了额外特殊群的扩张和分裂亚循环群两类实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alan R. Camina",
+          "Rachel D. Camina"
+        ],
+        "locator": "Question Two dot Five of A note on some properties of the least common multiple of conjugacy class sizes (2012), reproduced as Question (a) in Section One on page two of Groups of full index revisited (2026).",
+        "path": "README.md",
+        "prior_credit": "Alan R. Camina and Rachel D. Camina posed the question in their 2012 paper. Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders answered it affirmatively in 2026 by exhibiting finite groups of odd order with trivial centre that fail to have full index.",
+        "revision": "5bd09938cc625b2ab88706fe90dead4f4adc1b0b",
+        "sha256": "03042f6135fe65cbce08636e3d68b8fda4795badc1f1c7038485a59c8bf8cd93"
+      },
+      "state": "preparing",
+      "target_digest": "dd12ad849219a8fac01381c00966d210b3b593777cd87f6ff59a0ce07c06bd69"
+    }
+  }
 }
